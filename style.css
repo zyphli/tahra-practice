@@ -1,0 +1,73 @@
+body {
+  font-family: sans-serif;
+  background: black;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+color: purple;
+}
+
+.products {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.product {
+  background: purple;
+  padding: 20px;
+  border-radius: 12px;
+  width: 200px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+button {
+  background: #222;
+  color: pink;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: rgb(67, 19, 90);
+}
+
+.tagline {
+  text-align: center;
+  font-style: italic;
+  color: purple;
+}
+
+.cart {
+  max-width: 400px;
+  margin: 40px auto;
+  background:purple;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cart ul {
+  list-style: none;
+  padding: 0;
+}
+
+.cart li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.cart li button {
+  padding: 6px 12px;
+  font-size: 14px;
+}
