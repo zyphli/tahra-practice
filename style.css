@@ -1,34 +1,34 @@
+/* ---------- COLOURS: change the look of the whole site here ---------- */
+:root {
+  --bg: #faf7f2;
+  --card: #ffffff;
+  --text: #222222;
+  --muted: #777777;
+  --accent: #6d28a8;
+  --accent-text: #ffffff;
+}
+
+[data-theme="dark"] {
+  --bg: #15121a;
+  --card: #241d2e;
+  --text: #f2eef7;
+  --muted: #b9aecb;
+  --accent: #c9a227;
+  --accent-text: #15121a;
+}
+
+/* ---------- BASICS ---------- */
 body {
   font-family: sans-serif;
-  background: black;
+  background: var(--bg);
+  color: var(--text);
   margin: 0;
-  padding: 20px;
-}
-
-h1 {
-  text-align: center;
-color: purple;
-}
-
-.products {
-  display: flex;
-  gap: 20px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.product {
-  background: purple;
-  padding: 20px;
-  border-radius: 12px;
-  width: 200px;
-  text-align: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 0;
 }
 
 button {
-  background: #222;
-  color: pink;
+  background: var(--accent);
+  color: var(--accent-text);
   border: none;
   padding: 10px 16px;
   border-radius: 6px;
@@ -36,19 +36,95 @@ button {
 }
 
 button:hover {
-  background: rgb(67, 19, 90);
+  opacity: 0.85;
 }
 
 .tagline {
-  text-align: center;
   font-style: italic;
-  color: purple;
+  color: var(--muted);
 }
 
+/* ---------- HEADER ---------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 12px 20px;
+  background: var(--card);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.search-area {
+  flex: 1;
+  min-width: 200px;
+  max-width: 400px;
+}
+
+.search-area input {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--muted);
+  border-radius: 20px;
+  box-sizing: border-box;
+}
+
+.search-area .tagline {
+  margin: 4px 0 0;
+  font-size: 12px;
+}
+
+.header-icons {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
+  background: none;
+  color: var(--text);
+  font-size: 22px;
+  padding: 6px 10px;
+}
+
+.icon-btn:hover {
+  background: var(--bg);
+  opacity: 1;
+}
+
+/* ---------- PRODUCTS ---------- */
+.products {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.product {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 12px;
+  width: 200px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- CART ---------- */
 .cart {
   max-width: 400px;
   margin: 40px auto;
-  background:purple;
+  background: var(--card);
   padding: 20px;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -64,7 +140,7 @@ button:hover {
   justify-content: space-between;
   align-items: center;
   padding: 8px 0;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--bg);
 }
 
 .cart li button {

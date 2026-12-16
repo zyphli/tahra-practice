@@ -6,7 +6,7 @@ const itemsList = document.getElementById("cart-items");
 const totalSpan = document.getElementById("cart-total");
 
 // 3. this one find ur buttons and then listen to them when they are clicked.
-const buttons = document.querySelectorAll("button");
+const buttons = document.querySelectorAll(".product button");
 
 buttons.forEach(function (button) {
   button.addEventListener("click", function () {
@@ -42,6 +42,22 @@ function showCart() {
   totalSpan.textContent = total;
 }
 
+// 5. Dark / light mode
+const themeBtn = document.getElementById("theme-toggle");
 
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+}
+
+// when the page loads, use the saved choice (or light if nothing saved)
+applyTheme(localStorage.getItem("theme") || "light");
+
+themeBtn.addEventListener("click", function () {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(next);
+  localStorage.setItem("theme", next);
+});
 
 // everything might seem TOUGH tough, but dw  i got ts
+
